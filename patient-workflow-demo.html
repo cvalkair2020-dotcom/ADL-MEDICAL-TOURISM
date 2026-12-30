@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADL Medical Tourism | Patient Operations Demo</title>
+<style>
+:root{--navy:#102a43;--gold:#d9b978;--ink:#243b53;--muted:#627d98;--bg:#f3f6f9;--line:#d9e2ec;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 1120px)/2));border-bottom:4px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.4px}.brand small{display:block;color:var(--gold);font-size:11px;margin-top:5px;letter-spacing:1px}
+select,button{font:inherit;border-radius:9px;padding:10px 12px;border:1px solid var(--line);background:white;color:var(--navy)}
+main{max-width:1120px;margin:26px auto;padding:0 16px}.notice{background:#fff8e8;border:1px solid #ead7a6;border-radius:12px;padding:13px 16px;color:#735c22;line-height:1.7;margin-bottom:18px}
+h1{font-size:25px;color:var(--navy);margin:8px 0}.sub{color:var(--muted);margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.stat b{font-size:25px;color:var(--navy);display:block;margin-bottom:5px}.stat span{font-size:13px;color:var(--muted)}
+.panel{margin-top:14px}.panel h2{font-size:17px;color:var(--navy);margin:0 0 13px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{padding:10px;border:1px solid var(--line);border-radius:9px;min-width:190px}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700;background:#f8fafc}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f7;color:var(--navy);font-size:12px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{cursor:pointer;font-size:12px;padding:7px 9px}.gold{background:var(--navy);color:white;border-color:var(--navy)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.step{border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;font-size:12px;background:#fbfcfd}.step b{display:block;color:var(--navy);margin-bottom:5px}
+footer{max-width:1120px;margin:20px auto;padding:0 16px 28px;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}table{min-width:680px}.tablewrap{overflow:auto}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">ADL MEDICAL TOURISM<small>INTERNATIONAL HEALTHCARE &amp; PATIENT SERVICES</small></div>
+<select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div></header>
+<main>
+<div class="notice" id="warning">هذه شاشة تشغيل تجريبية ببيانات وهمية فقط. لا تُدخل أسماء مرضى أو معلومات صحية أو جوازات سفر. لا يوجد حفظ أو إرسال إلى خادم.</div>
+<h1 id="title">إدارة ملفات التنسيق والمواعيد</h1><p class="sub" id="subtitle">متابعة إدارية تجريبية للملفات والمواعيد دون بيانات طبية.</p>
+<div class="stats"><div class="stat"><b id="total">5</b><span data-ar="ملفات تجريبية" data-fr="Dossiers de démonstration" data-en="Demo files">ملفات تجريبية</span></div><div class="stat"><b id="planned">2</b><span data-ar="مواعيد قيد التنسيق" data-fr="Rendez-vous à coordonner" data-en="Appointments to coordinate">مواعيد قيد التنسيق</span></div><div class="stat"><b id="confirmed">2</b><span data-ar="مواعيد مؤكدة تجريبياً" data-fr="Rendez-vous confirmés (démo)" data-en="Demo appointments confirmed">مواعيد مؤكدة تجريبياً</span></div><div class="stat"><b id="closed">1</b><span data-ar="ملفات مغلقة" data-fr="Dossiers clôturés" data-en="Closed files">ملفات مغلقة</span></div></div>
+<section class="panel"><h2 id="recordsTitle">سجل الملفات التجريبية</h2><div class="toolbar"><input id="search" placeholder="ابحث برقم الملف..." aria-label="Search"><select id="filter"><option value="all">كل الحالات</option><option value="new">جديد</option><option value="planning">قيد التنسيق</option><option value="confirmed">موعد مؤكد</option><option value="closed">مغلق</option></select></div>
+<div class="tablewrap"><table><thead><tr><th id="thid">رقم الملف</th><th id="thcountry">بلد العميل</th><th id="thservice">الخدمة الإدارية</th><th id="thdate">موعد افتراضي</th><th id="thstatus">الحالة</th><th id="thaction">إجراء محلي</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2 id="flowTitle">مسار الملف</h2><div class="flow" id="flow"><div class="step"><b>01</b>استلام طلب</div><div class="step"><b>02</b>مراجعة إدارية</div><div class="step"><b>03</b>تنسيق موعد</div><div class="step"><b>04</b>موافقة المدير</div><div class="step"><b>05</b>إغلاق الملف</div></div></section>
+</main><footer id="foot">تنبيه: هذه محاكاة واجهة فقط؛ التغييرات مؤقتة داخل الصفحة وتختفي عند إعادة تحميلها. لا توجد قاعدة بيانات أو مصادقة أو صلاحيات تقنية مفعّلة. لا تمثل المواعيد أو المؤسسات الواردة بيانات حقيقية.</footer>
+<script>
+const data=[
+{id:"DEMO-101",country:"Libya",service:"Appointment coordination",date:"2027-01-05",status:"planning"},
+{id:"DEMO-102",country:"Algeria",service:"Accommodation coordination",date:"2027-01-07",status:"confirmed"},
+{id:"DEMO-103",country:"Libya",service:"Airport reception",date:"2027-01-09",status:"new"},
+{id:"DEMO-104",country:"Algeria",service:"Translation support",date:"2027-01-11",status:"confirmed"},
+{id:"DEMO-105",country:"Libya",service:"Administrative follow-up",date:"2026-12-20",status:"closed"}];
+const words={
+ar:{title:"إدارة ملفات التنسيق والمواعيد",sub:"متابعة إدارية تجريبية للملفات والمواعيد دون بيانات طبية.",warning:"هذه شاشة تشغيل تجريبية ببيانات وهمية فقط. لا تُدخل أسماء مرضى أو معلومات صحية أو جوازات سفر. لا يوجد حفظ أو إرسال إلى خادم.",records:"سجل الملفات التجريبية",search:"ابحث برقم الملف...",all:"كل الحالات",new:"جديد",planning:"قيد التنسيق",confirmed:"موعد مؤكد",closed:"مغلق",id:"رقم الملف",country:"بلد العميل",service:"الخدمة الإدارية",date:"موعد افتراضي",status:"الحالة",action:"إجراء محلي",update:"تغيير الحالة",flow:"مسار الملف",steps:["استلام طلب","مراجعة إدارية","تنسيق موعد","موافقة المدير","إغلاق الملف"],foot:"تنبيه: هذه محاكاة واجهة فقط؛ التغييرات مؤقتة داخل الصفحة وتختفي عند إعادة تحميلها. لا توجد قاعدة بيانات أو مصادقة أو صلاحيات تقنية مفعّلة. لا تمثل المواعيد أو المؤسسات الواردة بيانات حقيقية.",states:{new:"جديد",planning:"قيد التنسيق",confirmed:"موعد مؤكد",closed:"مغلق"}},
+fr:{title:"Gestion des dossiers et rendez-vous",sub:"Suivi administratif de démonstration, sans données médicales.",warning:"Écran de démonstration avec données fictives uniquement. N'ajoutez aucun nom, renseignement médical ou passeport. Aucune donnée n'est enregistrée ni envoyée.",records:"Registre des dossiers fictifs",search:"Rechercher par numéro...",all:"Tous les statuts",new:"Nouveau",planning:"Coordination",confirmed:"Rendez-vous confirmé",closed:"Clôturé",id:"N° dossier",country:"Pays",service:"Service administratif",date:"Date fictive",status:"Statut",action:"Action locale",update:"Changer le statut",flow:"Parcours du dossier",steps:["Demande reçue","Examen administratif","Coordination RDV","Validation direction","Clôture"],foot:"Démo uniquement : les changements restent temporaires dans cette page. Aucune base de données, authentification ou autorisation technique n'est active. Les dates et établissements ne sont pas réels.",states:{new:"Nouveau",planning:"Coordination",confirmed:"Confirmé",closed:"Clôturé"}},
+en:{title:"File and appointment management",sub:"Administrative demo tracking without medical data.",warning:"Demo screen using fictional data only. Do not enter patient names, health information or passports. Nothing is saved or sent to a server.",records:"Demo file register",search:"Search by file ID...",all:"All statuses",new:"New",planning:"Planning",confirmed:"Appointment confirmed",closed:"Closed",id:"File ID",country:"Client country",service:"Administrative service",date:"Sample date",status:"Status",action:"Local action",update:"Change status",flow:"File workflow",steps:["Request received","Admin review","Appointment coordination","Management approval","File closure"],foot:"Interface simulation only. Changes are temporary and disappear on reload. No database, authentication or technical permissions are active. Dates and providers are fictional.",states:{new:"New",planning:"Planning",confirmed:"Confirmed",closed:"Closed"}}
+};
+let lang="ar";
+function render(){const w=words[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+["title","sub","warning"].forEach((id,i)=>document.getElementById(id).textContent=[w.title,w.sub,w.warning][i]);
+document.getElementById("recordsTitle").textContent=w.records;document.getElementById("search").placeholder=w.search;document.getElementById("filter").innerHTML=["all","new","planning","confirmed","closed"].map(s=>'<option value="'+s+'">'+(s==="all"?w.all:w[s])+'</option>').join("");
+["id","country","service","date","status","action"].forEach((k,i)=>document.getElementById(["thid","thcountry","thservice","thdate","thstatus","thaction"][i]).textContent=w[k]);
+document.getElementById("flowTitle").textContent=w.flow;document.getElementById("flow").innerHTML=w.steps.map((s,i)=>'<div class="step"><b>0'+(i+1)+'</b>'+s+'</div>').join("");document.getElementById("foot").textContent=w.foot;
+document.querySelectorAll("[data-ar]").forEach(el=>el.textContent=el.dataset[lang]);draw();}
+function draw(){const w=words[lang],q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value;
+const rows=data.filter(x=>(x.id.toLowerCase().includes(q)||x.country.toLowerCase().includes(q))&&(f==="all"||x.status===f));
+document.getElementById("rows").innerHTML=rows.map(x=>'<tr><td><b>'+x.id+'</b></td><td>'+x.country+'</td><td>'+x.service+'</td><td>'+x.date+'</td><td><span class="tag">'+w.states[x.status]+'</span></td><td><button class="gold" data-id="'+x.id+'">'+w.update+'</button></td></tr>').join("")||'<tr><td colspan="6">—</td></tr>';
+document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const x=data.find(v=>v.id===b.dataset.id),states=["new","planning","confirmed","closed"];x.status=states[(states.indexOf(x.status)+1)%states.length];draw();});}
+document.getElementById("lang").onchange=e=>{lang=e.target.value;render()};document.getElementById("search").oninput=draw;document.getElementById("filter").onchange=draw;render();
+</script></body></html>
