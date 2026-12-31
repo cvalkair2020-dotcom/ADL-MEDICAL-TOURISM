@@ -53,3 +53,8 @@ The public-facing informational website and internal process templates are prese
 ## لوحة الإدارة التجريبية
 
 - [فتح لوحة الإدارة التجريبية](admin-demo.html) — بيانات وهمية فقط، لا تحفظ أو ترسل بيانات.
+
+
+## الأمن والصلاحيات
+
+- [البنية الأمنية والصلاحيات للنظام الداخلي](docs/security-and-access-control-architecture-ar.md)
