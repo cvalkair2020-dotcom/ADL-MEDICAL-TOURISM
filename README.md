@@ -58,3 +58,8 @@ The public-facing informational website and internal process templates are prese
 ## الأمن والصلاحيات
 
 - [البنية الأمنية والصلاحيات للنظام الداخلي](docs/security-and-access-control-architecture-ar.md)
+
+
+## إدارة الموظفين والمهام
+
+- [فتح لوحة الموظفين والمهام التجريبية](employee-workboard-demo.html) — واجهة توضيحية لا توفر مصادقة أو حفظاً دائماً.
