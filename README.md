@@ -43,3 +43,8 @@ The public-facing informational website and internal process templates are prese
 ## تنسيق الحجوزات والرحلات
 
 - [إجراءات تنسيق الرحلات والحجوزات](docs/booking-and-trip-coordination-workflow-ar.md)
+
+
+## الجودة وإدارة المخاطر
+
+- [نظام الجودة وإدارة المخاطر](docs/quality-and-risk-management-ar.md)
