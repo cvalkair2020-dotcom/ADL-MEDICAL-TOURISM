@@ -48,3 +48,8 @@ The public-facing informational website and internal process templates are prese
 ## الجودة وإدارة المخاطر
 
 - [نظام الجودة وإدارة المخاطر](docs/quality-and-risk-management-ar.md)
+
+
+## لوحة الإدارة التجريبية
+
+- [فتح لوحة الإدارة التجريبية](admin-demo.html) — بيانات وهمية فقط، لا تحفظ أو ترسل بيانات.
