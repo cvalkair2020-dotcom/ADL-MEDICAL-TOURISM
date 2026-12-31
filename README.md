@@ -13,8 +13,15 @@ ADL Medical Tourism coordinates non-clinical arrangements such as appointment re
 ## Privacy and safety
 The current public website is an informational static site. It does not provide patient accounts, accept medical records or passports, or store patient submissions. Do not add sensitive patient-data collection to this static site without a separately reviewed, secure and legally compliant system.
 
+## Internal operating documents
+- [Operating playbook](docs/operating-playbook.md)
+- [Partner verification register template](docs/partner-verification-register-template.md)
+- [Inquiry intake and case workflow](docs/lead-intake-and-case-workflow.md)
+
+These documents are internal working templates. Do not publish confidential partner evidence or patient information in this repository.
+
 ## Deployment
-The site is deployed with GitHub Pages using the workflow in `.github/workflows/deploy.yml`. Every push to `main` triggers deployment. GitHub Pages must be configured to use **GitHub Actions** as its build and deployment source in repository Settings → Pages.
+A GitHub Actions workflow is configured in `.github/workflows/deploy.yml` to publish the site through GitHub Pages. The repository's Pages source must be set to **GitHub Actions** in Settings → Pages. Deployment success and the live website URL must be verified from the Actions run and Pages settings; configuration alone does not prove that publication succeeded.
 
 ## Status
-Public-facing informational website; contact intake and internal case-management functions are not yet activated.
+The public-facing informational website and internal process templates are present in the repository. Contact intake, partner onboarding, patient case management and any secure data-handling system are not activated. Do not collect patient medical information or identity documents until the required legal, privacy and security controls are implemented and reviewed.
