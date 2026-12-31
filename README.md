@@ -19,8 +19,9 @@ The current public website is an informational static site. It does not provide 
 - [Inquiry intake and case workflow](docs/lead-intake-and-case-workflow.md)
 - [Partner cooperation agreement draft (Arabic)](docs/partner-cooperation-agreement-draft-ar.md)
 - [Non-medical services and packages guide (Arabic)](docs/non-medical-services-and-packages-ar.md)
+- [International company profile (Arabic/French/English)](docs/international-company-profile-ar-fr-en.md)
 
-These documents are internal working templates. The agreement is a preliminary draft and requires review by a Tunisian lawyer before signature. Package descriptions are planning structures only; they are not published offers, confirmed supplier availability or approved prices. Do not publish confidential partner evidence or patient information in this repository.
+These documents are internal working templates. The agreement is a preliminary draft and requires review by a Tunisian lawyer before signature. Package descriptions are planning structures only; they are not published offers, confirmed supplier availability or approved prices. The company profile must be reviewed and completed with verified legal and contact details before external distribution. Do not publish confidential partner evidence or patient information in this repository.
 
 ## Deployment
 A GitHub Actions workflow is configured in `.github/workflows/deploy.yml` to publish the site through GitHub Pages. The repository's Pages source must be set to **GitHub Actions** in Settings → Pages. Deployment success and the live website URL must be verified from the Actions run and Pages settings; configuration alone does not prove that publication succeeded.
