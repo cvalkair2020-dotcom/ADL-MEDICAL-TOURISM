@@ -38,3 +38,8 @@ The public-facing informational website and internal process templates are prese
 ## إدارة الشركاء والموردين
 
 - [سجل إدارة الشركاء والموردين والتحقق من الوثائق وتقييم الأداء](docs/supplier-management-register-ar.md)
+
+
+## تنسيق الحجوزات والرحلات
+
+- [إجراءات تنسيق الرحلات والحجوزات](docs/booking-and-trip-coordination-workflow-ar.md)
