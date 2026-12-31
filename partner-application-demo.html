@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="طلب انضمام مهني إلى شبكة شركاء ADL Medical Tourism في تونس.">
+<title>طلب شراكة | ADL Medical Tourism</title>
+<style>
+:root{--navy:#12304a;--teal:#087e83;--ink:#243746;--muted:#617482;--line:#dce5ea;--bg:#f4f7f9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#102d46,#087e83);color:#fff;padding:24px max(5vw,20px)}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:800;font-size:20px;letter-spacing:.3px}.lang button{border:1px solid #ffffff80;background:transparent;color:#fff;border-radius:20px;padding:7px 13px;cursor:pointer}.lang button.active{background:#fff;color:var(--navy)}
+main{max-width:920px;margin:32px auto;padding:0 18px}.intro{margin-bottom:22px}.eyebrow{color:var(--teal);font-weight:700;font-size:13px}.intro h1{color:var(--navy);font-size:clamp(26px,4vw,38px);margin:5px 0}.intro p{color:var(--muted);margin:5px 0}
+.notice{background:#eaf4f4;border-right:4px solid var(--teal);padding:13px 16px;border-radius:8px;margin:18px 0;color:#254c50}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,32px);box-shadow:0 8px 30px #17364b0b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}label{font-weight:700;font-size:14px}input,select,textarea{width:100%;border:1px solid #cbd7de;border-radius:8px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #087e8325;border-color:var(--teal)}textarea{min-height:115px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.check{display:flex;gap:10px;align-items:flex-start;font-size:13px}.check input{width:auto;margin-top:6px}
+.actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px}button.primary{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}button.primary:hover{filter:brightness(.94)}.status{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+[hidden]{display:none!important}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">ADL MEDICAL TOURISM</div><div class="lang" aria-label="Language"><button type="button" data-lang="ar" class="active">العربية</button> <button type="button" data-lang="fr">Français</button> <button type="button" data-lang="en">English</button></div></div></header>
+<main>
+<section class="intro"><div class="eyebrow" data-i18n="eyebrow">شبكة الشركاء المهنيين</div><h1 data-i18n="title">طلب انضمام كشريك</h1><p data-i18n="subtitle">نرحب بطلبات المؤسسات التي تقدم خدمات مهنية مساندة لرحلات العلاج في تونس.</p></section>
+<div class="notice" role="note" data-i18n="notice">هذه نسخة تجريبية للواجهة فقط. لا يتم إرسال المعلومات أو حفظها أو مشاركتها عند الضغط على الزر. لا تدرج أي بيانات مرضى أو معلومات صحية أو وثائق شخصية.</div>
+<section class="panel">
+<form id="partnerForm">
+<div class="grid">
+<div class="field"><label for="type" data-i18n="type">نوع الجهة *</label><select id="type" required><option value="" data-i18n="choose">اختر</option><option data-i18n="clinic">مصحة / مؤسسة صحية</option><option data-i18n="doctor">طبيب / مجمع طبي</option><option data-i18n="hotel">فندق / إقامة</option><option data-i18n="transport">نقل / سائق مهني</option><option data-i18n="translation">ترجمة / مرافقة</option><option data-i18n="other">خدمات أخرى</option></select></div>
+<div class="field"><label for="name" data-i18n="org">اسم المؤسسة أو النشاط *</label><input id="name" required maxlength="120" autocomplete="organization"></div>
+<div class="field"><label for="country" data-i18n="country">البلد *</label><input id="country" required maxlength="80" autocomplete="country-name"></div>
+<div class="field"><label for="city" data-i18n="city">المدينة *</label><input id="city" required maxlength="80" autocomplete="address-level2"></div>
+<div class="field"><label for="service" data-i18n="service">مجال الخدمة *</label><input id="service" required maxlength="140"></div>
+<div class="field"><label for="website" data-i18n="website">الموقع الإلكتروني (اختياري)</label><input id="website" type="url" maxlength="200" placeholder="https://"></div>
+<div class="field"><label for="contact" data-i18n="contact">اسم جهة الاتصال المهنية *</label><input id="contact" required maxlength="100" autocomplete="name"></div>
+<div class="field"><label for="email" data-i18n="email">البريد المهني *</label><input id="email" type="email" required maxlength="160" autocomplete="email"></div>
+<div class="field"><label for="phone" data-i18n="phone">هاتف مهني (اختياري)</label><input id="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+<div class="field wide"><label for="details" data-i18n="details">تعريف مختصر بالخدمات والخبرة</label><textarea id="details" maxlength="1200"></textarea><span class="hint" data-i18n="hint">لا تكتب أسماء مرضى أو حالات طبية أو أرقام جوازات أو معلومات صحية.</span></div>
+<div class="field wide"><label class="check"><input id="confirm" type="checkbox" required><span data-i18n="confirm">أؤكد أن المعلومات تخص جهة مهنية، وأن تقديم الطلب لا يعني اعتماد الشراكة أو ضمان قبولها.</span></label></div>
+</div>
+<div class="actions"><button class="primary" type="submit" data-i18n="submit">مراجعة الطلب التجريبي</button><span class="status" id="status" aria-live="polite"></span></div>
+</form>
+</section>
+</main>
+<footer data-i18n="footer">ADL Medical Tourism — لا تُرسل معلومات حساسة عبر هذه الصفحة التجريبية.</footer>
+<script>
+const dict={
+ar:{eyebrow:"شبكة الشركاء المهنيين",title:"طلب انضمام كشريك",subtitle:"نرحب بطلبات المؤسسات التي تقدم خدمات مهنية مساندة لرحلات العلاج في تونس.",notice:"هذه نسخة تجريبية للواجهة فقط. لا يتم إرسال المعلومات أو حفظها أو مشاركتها عند الضغط على الزر. لا تدرج أي بيانات مرضى أو معلومات صحية أو وثائق شخصية.",type:"نوع الجهة *",choose:"اختر",clinic:"مصحة / مؤسسة صحية",doctor:"طبيب / مجمع طبي",hotel:"فندق / إقامة",transport:"نقل / سائق مهني",translation:"ترجمة / مرافقة",other:"خدمات أخرى",org:"اسم المؤسسة أو النشاط *",country:"البلد *",city:"المدينة *",service:"مجال الخدمة *",website:"الموقع الإلكتروني (اختياري)",contact:"اسم جهة الاتصال المهنية *",email:"البريد المهني *",phone:"هاتف مهني (اختياري)",details:"تعريف مختصر بالخدمات والخبرة",hint:"لا تكتب أسماء مرضى أو حالات طبية أو أرقام جوازات أو معلومات صحية.",confirm:"أؤكد أن المعلومات تخص جهة مهنية، وأن تقديم الطلب لا يعني اعتماد الشراكة أو ضمان قبولها.",submit:"مراجعة الطلب التجريبي",footer:"ADL Medical Tourism — لا تُرسل معلومات حساسة عبر هذه الصفحة التجريبية.",done:"تم التحقق من الحقول محلياً فقط. لم يُرسل الطلب ولم تُحفظ أي بيانات."},
+fr:{eyebrow:"Réseau de partenaires professionnels",title:"Demande de partenariat",subtitle:"Nous accueillons les candidatures des organisations proposant des services professionnels liés aux séjours de soins en Tunisie.",notice:"Cette page est une démonstration d’interface uniquement. Aucune information n’est envoyée, enregistrée ou partagée. N’ajoutez aucune donnée de patient, information médicale ou pièce personnelle.",type:"Type d’organisation *",choose:"Sélectionner",clinic:"Clinique / établissement de santé",doctor:"Médecin / cabinet médical",hotel:"Hôtel / hébergement",transport:"Transport / chauffeur professionnel",translation:"Traduction / accompagnement",other:"Autres services",org:"Nom de l’organisation ou activité *",country:"Pays *",city:"Ville *",service:"Domaine de service *",website:"Site web (facultatif)",contact:"Contact professionnel *",email:"E-mail professionnel *",phone:"Téléphone professionnel (facultatif)",details:"Présentation brève des services et de l’expérience",hint:"N’indiquez aucun nom de patient, cas médical, numéro de passeport ou renseignement de santé.",confirm:"Je confirme que les informations concernent une organisation professionnelle et que la demande ne garantit pas l’acceptation du partenariat.",submit:"Vérifier la demande de démonstration",footer:"ADL Medical Tourism — Ne transmettez aucune donnée sensible sur cette page de démonstration.",done:"Vérification locale des champs effectuée. Aucune demande n’a été envoyée ni enregistrée."},
+en:{eyebrow:"Professional partner network",title:"Partner application",subtitle:"We welcome applications from organizations providing professional services that support medical trips to Tunisia.",notice:"This is an interface demo only. Information is not sent, saved, or shared. Do not enter patient data, medical information, or personal documents.",type:"Organization type *",choose:"Choose",clinic:"Clinic / healthcare facility",doctor:"Doctor / medical practice",hotel:"Hotel / accommodation",transport:"Transport / professional driver",translation:"Translation / assistance",other:"Other services",org:"Organization or business name *",country:"Country *",city:"City *",service:"Service area *",website:"Website (optional)",contact:"Professional contact name *",email:"Business email *",phone:"Business phone (optional)",details:"Brief description of services and experience",hint:"Do not enter patient names, medical cases, passport numbers, or health information.",confirm:"I confirm these details relate to a professional organization and understand that applying does not approve or guarantee a partnership.",submit:"Review demo application",footer:"ADL Medical Tourism — Do not submit sensitive information through this demo page.",done:"Fields checked locally only. Nothing was sent or saved."}
+};
+let lang="ar";
+function setLang(next){lang=next;document.documentElement.lang=next;document.documentElement.dir=next==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(dict[next][k])el.textContent=dict[next][k]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===next));document.getElementById("status").textContent=""}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+document.getElementById("partnerForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;document.getElementById("status").textContent=dict[lang].done});
+</script>
+</body></html>
