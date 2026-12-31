@@ -34,32 +34,23 @@ A GitHub Actions workflow is configured in `.github/workflows/deploy.yml` to pub
 ## Status
 The public-facing informational website and internal process templates are present in the repository. Contact intake, partner onboarding, patient case management, quotation issuance and any secure data-handling or accounting system are not activated. Do not collect patient medical information or identity documents until the required legal, privacy and security controls are implemented and reviewed.
 
-
 ## إدارة الشركاء والموردين
-
 - [سجل إدارة الشركاء والموردين والتحقق من الوثائق وتقييم الأداء](docs/supplier-management-register-ar.md)
 
-
 ## تنسيق الحجوزات والرحلات
-
 - [إجراءات تنسيق الرحلات والحجوزات](docs/booking-and-trip-coordination-workflow-ar.md)
 
-
 ## الجودة وإدارة المخاطر
-
 - [نظام الجودة وإدارة المخاطر](docs/quality-and-risk-management-ar.md)
 
-
 ## لوحة الإدارة التجريبية
-
 - [فتح لوحة الإدارة التجريبية](admin-demo.html) — بيانات وهمية فقط، لا تحفظ أو ترسل بيانات.
 
-
 ## الأمن والصلاحيات
-
 - [البنية الأمنية والصلاحيات للنظام الداخلي](docs/security-and-access-control-architecture-ar.md)
 
-
 ## إدارة الموظفين والمهام
-
 - [فتح لوحة الموظفين والمهام التجريبية](employee-workboard-demo.html) — واجهة توضيحية لا توفر مصادقة أو حفظاً دائماً.
+
+## طلبات الشراكة — واجهة تجريبية
+- [فتح نموذج طلب الشراكة بالعربية والفرنسية والإنجليزية](partner-application-demo.html) — يتحقق من الحقول محلياً فقط؛ لا يرسل الطلب ولا يحفظه ولا ينشئ سجلاً لدى الشركة.
