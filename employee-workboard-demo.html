@@ -26,12 +26,12 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 8px;
 <div class="card"><small>أدوار تنظيمية</small><strong>6</strong></div><div class="card"><small>مهام تجريبية</small><strong id="total">8</strong></div><div class="card"><small>مهام مكتملة في الجلسة</small><strong id="completed">0</strong></div>
 </section>
 <section class="section"><h2>الأدوار والمسؤوليات</h2><div class="people">
-<div class="person"><b>المدير التنفيذي</b><small>اعتماد القرارات ومراجعة الأداء</small></div>
-<div class="person"><b>العمليات</b><small>تنسيق الخدمات ومتابعة الطلبات الإدارية</small></div>
-<div class="person"><b>الشراكات</b><small>التحقق من الموردين والعروض</small></div>
-<div class="person"><b>المالية</b><small>مراجعة الأسعار والفواتير والتسويات</small></div>
-<div class="person"><b>الجودة والامتثال</b><small>المخاطر والشكاوى والضوابط</small></div>
-<div class="person"><b>التقنية</b><small>الموقع والصيانة والاختبارات</small></div>
+<div class="person"><b>AD-001 — المدير التنفيذي</b><small>تنسيق العمل ومراجعة الأداء ورفع القرارات للمالك</small></div>
+<div class="person"><b>سامي — المشاريع والعمليات</b><small>تنسيق الخدمات ومتابعة الطلبات الإدارية</small></div>
+<div class="person"><b>مروان — الإدارة والشراكات</b><small>التحقق الإداري من الموردين والعروض</small></div>
+<div class="person"><b>أحمد — المالية</b><small>مراجعة الأسعار والفواتير والتسويات</small></div>
+<div class="person"><b>يوسف — الموارد البشرية والاستقبال</b><small>تنظيم الاستقبال والمتابعة الإدارية الأولية</small></div>
+<div class="person"><b>نادر — التقنية</b><small>الموقع والصيانة والاختبارات التقنية</small></div><div class="person"><b>خالد — التسويق</b><small>المحتوى العام والتعريف بالخدمات دون بيانات مرضى</small></div>
 </div></section>
 <section class="section"><h2>سجل المهام التجريبي</h2>
 <div class="controls"><input id="q" placeholder="بحث في المهام" aria-label="بحث"><select id="dept" aria-label="القسم"><option value="">كل الأقسام</option><option>العمليات</option><option>الشراكات</option><option>المالية</option><option>الجودة والامتثال</option><option>التقنية</option><option>الإدارة</option></select><select id="state" aria-label="الحالة"><option value="">كل الحالات</option><option>جديدة</option><option>قيد التنفيذ</option><option>مكتملة</option></select></div>
@@ -46,7 +46,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 8px;
 <tr data-dept="الجودة والامتثال" data-state="جديدة"><td>تدقيق نصوص الخصوصية</td><td>الجودة والامتثال</td><td>عالية</td><td><span class="status">جديدة</span></td><td><button class="advance">بدء المهمة</button></td></tr>
 </tbody></table></div>
 <p class="note">الأزرار تغير حالة المهمة داخل جلسة المتصفح الحالية فقط. هذه ليست صلاحيات موظفين فعلية أو سجلاً دائماً.</p>
-</section></main><footer>ADL · Internal workboard demo · Fictional operational data</footer>
+<section class="section"><h2>روابط المتابعة الإدارية</h2><p><a href="approvals-demo.html">مركز الموافقات والقرارات</a> · <a href="governance-demo.html">الصلاحيات والحوكمة</a> · <a href="admin-demo.html">لوحة الإدارة</a></p></section></section></main><footer>ADL · Internal workboard demo · Fictional operational data</footer>
 <script>
 const q=document.getElementById('q'),dept=document.getElementById('dept'),state=document.getElementById('state'),rows=[...document.querySelectorAll('#rows tr')];
 function render(){rows.forEach(r=>{r.hidden=!(r.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!dept.value||r.dataset.dept===dept.value)&&(!state.value||r.dataset.state===state.value))});document.getElementById('completed').textContent=rows.filter(r=>r.dataset.state==='مكتملة').length}
