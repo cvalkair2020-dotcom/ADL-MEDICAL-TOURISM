@@ -33,3 +33,8 @@ A GitHub Actions workflow is configured in `.github/workflows/deploy.yml` to pub
 
 ## Status
 The public-facing informational website and internal process templates are present in the repository. Contact intake, partner onboarding, patient case management, quotation issuance and any secure data-handling or accounting system are not activated. Do not collect patient medical information or identity documents until the required legal, privacy and security controls are implemented and reviewed.
+
+
+## إدارة الشركاء والموردين
+
+- [سجل إدارة الشركاء والموردين والتحقق من الوثائق وتقييم الأداء](docs/supplier-management-register-ar.md)
