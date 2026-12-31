@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة الموظفين والمهام | ADL</title>
+<style>
+:root{--navy:#132d45;--blue:#176b87;--bg:#f2f5f7;--line:#dce5e9;--muted:#667783;--ink:#1d2d38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,#132d45,#176b87);color:white;padding:22px max(18px,calc((100% - 1120px)/2))}
+h1{margin:0;font-size:26px}header p{margin:5px 0;color:#d9e8ee}.wrap{max-width:1120px;margin:22px auto;padding:0 16px}
+.notice{padding:13px 15px;border:1px solid #e8d8aa;background:#fff8e8;color:#694f1c;border-radius:11px;margin-bottom:16px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card,.section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.card small{color:var(--muted)}.card strong{display:block;font-size:25px;color:var(--navy)}
+.section{margin-top:15px}.section h2{font-size:18px;margin:0 0 12px;color:var(--navy)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}input,select{border:1px solid var(--line);border-radius:8px;padding:10px;background:white;color:var(--ink);min-width:160px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--muted);background:#f8fafb}button{border:0;border-radius:8px;padding:8px 11px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.status{display:inline-block;padding:3px 8px;border-radius:20px;background:#eaf0f3;color:#455c69;font-size:12px}.done{background:#e4f4ed;color:#176441}.doing{background:#fff1d8;color:#805914}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.person{border:1px solid var(--line);border-radius:10px;padding:12px}.person b{display:block;color:var(--navy)}.person small{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}.empty{text-align:center;padding:18px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:700px){.summary{grid-template-columns:1fr 1fr}.people{grid-template-columns:1fr 1fr}.tablebox{overflow:auto}table{min-width:650px}}
+</style></head>
+<body>
+<header><h1>إدارة الموظفين والمهام</h1><p>ADL MEDICAL TOURISM · لوحة تنظيمية تجريبية</p></header>
+<main class="wrap">
+<div class="notice"><b>نسخة تجريبية:</b> أسماء الأدوار والمهام أدناه توضيحية. لا يوجد تسجيل دخول أو صلاحيات أمنية حقيقية، ولا تحفظ التغييرات بعد تحديث الصفحة. لا تدخل بيانات عملاء أو مرضى.</div>
+<section class="summary">
+<div class="card"><small>أدوار تنظيمية</small><strong>6</strong></div><div class="card"><small>مهام تجريبية</small><strong id="total">8</strong></div><div class="card"><small>مهام مكتملة في الجلسة</small><strong id="completed">0</strong></div>
+</section>
+<section class="section"><h2>الأدوار والمسؤوليات</h2><div class="people">
+<div class="person"><b>المدير التنفيذي</b><small>اعتماد القرارات ومراجعة الأداء</small></div>
+<div class="person"><b>العمليات</b><small>تنسيق الخدمات ومتابعة الطلبات الإدارية</small></div>
+<div class="person"><b>الشراكات</b><small>التحقق من الموردين والعروض</small></div>
+<div class="person"><b>المالية</b><small>مراجعة الأسعار والفواتير والتسويات</small></div>
+<div class="person"><b>الجودة والامتثال</b><small>المخاطر والشكاوى والضوابط</small></div>
+<div class="person"><b>التقنية</b><small>الموقع والصيانة والاختبارات</small></div>
+</div></section>
+<section class="section"><h2>سجل المهام التجريبي</h2>
+<div class="controls"><input id="q" placeholder="بحث في المهام" aria-label="بحث"><select id="dept" aria-label="القسم"><option value="">كل الأقسام</option><option>العمليات</option><option>الشراكات</option><option>المالية</option><option>الجودة والامتثال</option><option>التقنية</option><option>الإدارة</option></select><select id="state" aria-label="الحالة"><option value="">كل الحالات</option><option>جديدة</option><option>قيد التنفيذ</option><option>مكتملة</option></select></div>
+<div class="tablebox"><table><thead><tr><th>المهمة</th><th>القسم المسؤول</th><th>الأولوية</th><th>الحالة</th><th>إجراء تجريبي</th></tr></thead><tbody id="rows">
+<tr data-dept="الشراكات" data-state="جديدة"><td>استكمال قائمة تحقق الموردين</td><td>الشراكات</td><td>عالية</td><td><span class="status">جديدة</span></td><td><button class="advance">بدء المهمة</button></td></tr>
+<tr data-dept="المالية" data-state="قيد التنفيذ"><td>مراجعة قالب عرض السعر</td><td>المالية</td><td>متوسطة</td><td><span class="status doing">قيد التنفيذ</span></td><td><button class="advance">إكمال المهمة</button></td></tr>
+<tr data-dept="الجودة والامتثال" data-state="جديدة"><td>مراجعة سجل المخاطر</td><td>الجودة والامتثال</td><td>عالية</td><td><span class="status">جديدة</span></td><td><button class="advance">بدء المهمة</button></td></tr>
+<tr data-dept="التقنية" data-state="قيد التنفيذ"><td>اختبار الروابط الداخلية</td><td>التقنية</td><td>متوسطة</td><td><span class="status doing">قيد التنفيذ</span></td><td><button class="advance">إكمال المهمة</button></td></tr>
+<tr data-dept="العمليات" data-state="جديدة"><td>مراجعة مسار تنسيق الرحلات</td><td>العمليات</td><td>عالية</td><td><span class="status">جديدة</span></td><td><button class="advance">بدء المهمة</button></td></tr>
+<tr data-dept="الإدارة" data-state="جديدة"><td>اعتماد جدول المراجعة الشهرية</td><td>الإدارة</td><td>منخفضة</td><td><span class="status">جديدة</span></td><td><button class="advance">بدء المهمة</button></td></tr>
+<tr data-dept="الشراكات" data-state="قيد التنفيذ"><td>إعداد قائمة جهات مرشحة للتحقق</td><td>الشراكات</td><td>متوسطة</td><td><span class="status doing">قيد التنفيذ</span></td><td><button class="advance">إكمال المهمة</button></td></tr>
+<tr data-dept="الجودة والامتثال" data-state="جديدة"><td>تدقيق نصوص الخصوصية</td><td>الجودة والامتثال</td><td>عالية</td><td><span class="status">جديدة</span></td><td><button class="advance">بدء المهمة</button></td></tr>
+</tbody></table></div>
+<p class="note">الأزرار تغير حالة المهمة داخل جلسة المتصفح الحالية فقط. هذه ليست صلاحيات موظفين فعلية أو سجلاً دائماً.</p>
+</section></main><footer>ADL · Internal workboard demo · Fictional operational data</footer>
+<script>
+const q=document.getElementById('q'),dept=document.getElementById('dept'),state=document.getElementById('state'),rows=[...document.querySelectorAll('#rows tr')];
+function render(){rows.forEach(r=>{r.hidden=!(r.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!dept.value||r.dataset.dept===dept.value)&&(!state.value||r.dataset.state===state.value))});document.getElementById('completed').textContent=rows.filter(r=>r.dataset.state==='مكتملة').length}
+q.addEventListener('input',render);dept.addEventListener('change',render);state.addEventListener('change',render);
+rows.forEach(r=>r.querySelector('button').addEventListener('click',()=>{if(r.dataset.state==='جديدة'){r.dataset.state='قيد التنفيذ';r.querySelector('.status').textContent='قيد التنفيذ';r.querySelector('.status').className='status doing';r.querySelector('button').textContent='إكمال المهمة'}else if(r.dataset.state==='قيد التنفيذ'){r.dataset.state='مكتملة';r.querySelector('.status').textContent='مكتملة';r.querySelector('.status').className='status done';r.querySelector('button').disabled=true;r.querySelector('button').textContent='مكتملة'}render()}));
+</script></body></html>
