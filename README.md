@@ -37,6 +37,8 @@ The public-facing informational website and internal process templates are prese
 ## إدارة الشركاء والموردين
 - [سجل إدارة الشركاء والموردين والتحقق من الوثائق وتقييم الأداء](docs/supplier-management-register-ar.md)
 - [قائمة مراجعة تقييم واعتماد طلبات الشراكة](docs/partner-onboarding-review-checklist-ar.md)
+- [إجراءات متابعة طلبات الشراكة ومراحل الاعتماد](docs/partner-application-tracking-workflow-ar.md)
+- [قالب سجل متابعة طلبات الشراكة الفارغ (CSV)](docs/partner-tracking-register-template.csv) — قالب فقط؛ لا تضع فيه بيانات حقيقية داخل المستودع العام.
 
 ## تنسيق الحجوزات والرحلات
 - [إجراءات تنسيق الرحلات والحجوزات](docs/booking-and-trip-coordination-workflow-ar.md)
