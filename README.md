@@ -79,3 +79,6 @@ The public-facing informational website and internal process templates are prese
 
 ## التسويق والمبيعات والعلاقات الدولية
 - [نظام التسويق والمبيعات والعلاقات الدولية](docs/marketing-sales-and-international-relations-ar.md) — خطة تشغيل داخلية، وليست دليلاً على حملات أو شراكات أو مبيعات فعلية.
+
+## مركز القيادة ولوحة المدير العام
+- [فتح مركز القيادة ADL COMMAND CENTER](command-center.html) — لوحة روابط ثنائية اللغة تجمع وحدات العرض التجريبية؛ لا تتصل بقاعدة بيانات ولا تنفذ إدارة فعلية.
