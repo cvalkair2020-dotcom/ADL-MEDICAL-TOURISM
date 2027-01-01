@@ -61,3 +61,6 @@ The public-facing informational website and internal process templates are prese
 ## إدارة الجودة والشكاوى
 - [إطار تقييم جودة المصحات والشركاء](docs/partner-quality-evaluation-framework-ar.md) — إطار تقييم إداري مقترح، لا يمثل اعتماداً طبياً أو حكومياً.
 - [إجراء إدارة الشكاوى والحوادث والتصعيد](docs/incident-response-and-complaints-ar.md) — مسودة تشغيل داخلية للتعامل مع البلاغات والتصعيد.
+
+## إدارة العملاء المحتملين وCRM
+- [مسار إدارة العملاء المحتملين وضوابط الخصوصية](docs/crm-lead-management-workflow-ar.md) — تصميم تشغيلي داخلي؛ ليس نظام CRM فعلياً ولا يستقبل بيانات حقيقية.
