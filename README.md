@@ -73,3 +73,6 @@ The public-facing informational website and internal process templates are prese
 
 ## الموارد البشرية وإدارة الموظفين
 - [إطار إدارة الموظفين والتوظيف والحضور والإجازات والرواتب](docs/hr-employee-management-framework-ar.md) — سياسة تنظيمية أولية وليست نظام موارد بشرية مفعّلاً أو سجلاً لموظفين فعليين.
+
+## إدارة العمليات اليومية وتنسيق الخدمات
+- [دليل العمليات اليومية والحجوزات والنقل والإقامة والترجمة](docs/daily-operations-and-service-coordination-ar.md) — دليل إجراءات داخلي، وليس نظام حجوزات أو إدارة طلبات مفعّلاً.
