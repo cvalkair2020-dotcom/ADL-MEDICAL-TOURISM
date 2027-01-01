@@ -76,3 +76,6 @@ The public-facing informational website and internal process templates are prese
 
 ## إدارة العمليات اليومية وتنسيق الخدمات
 - [دليل العمليات اليومية والحجوزات والنقل والإقامة والترجمة](docs/daily-operations-and-service-coordination-ar.md) — دليل إجراءات داخلي، وليس نظام حجوزات أو إدارة طلبات مفعّلاً.
+
+## التسويق والمبيعات والعلاقات الدولية
+- [نظام التسويق والمبيعات والعلاقات الدولية](docs/marketing-sales-and-international-relations-ar.md) — خطة تشغيل داخلية، وليست دليلاً على حملات أو شراكات أو مبيعات فعلية.
