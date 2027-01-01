@@ -70,3 +70,6 @@ The public-facing informational website and internal process templates are prese
 
 ## النظام المالي والإداري
 - [إدارة الميزانية والمصاريف والإيرادات ومستحقات الشركاء](docs/financial-management-and-budget-controls-ar.md) — إطار رقابي داخلي أولي، وليس نظام محاسبة مفعّلاً أو سجلاً لمعاملات فعلية.
+
+## الموارد البشرية وإدارة الموظفين
+- [إطار إدارة الموظفين والتوظيف والحضور والإجازات والرواتب](docs/hr-employee-management-framework-ar.md) — سياسة تنظيمية أولية وليست نظام موارد بشرية مفعّلاً أو سجلاً لموظفين فعليين.
