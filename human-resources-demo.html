@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADL | مركز الموارد البشرية</title>
+<style>
+:root{--navy:#102a43;--teal:#168b91;--gold:#d9b978;--bg:#f2f6f8;--ink:#203746;--muted:#6c7d89;--line:#e1e8ed}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Arial,"Segoe UI",sans-serif}header{background:linear-gradient(110deg,#102a43,#176c78);color:#fff;padding:25px max(20px,calc((100% - 1120px)/2))}header h1{margin:0;font-size:26px}header p{margin:5px 0 0;color:#d8e8ec}.wrap{max-width:1120px;margin:20px auto;padding:0 16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.btn,select,input{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:9px;color:var(--ink);font:inherit}.btn{cursor:pointer;font-weight:bold}.primary{background:var(--navy);color:white;border-color:var(--navy)}.notice{background:#fff5df;border:1px solid #ead8a9;padding:12px 14px;border-radius:10px;margin-bottom:15px;color:#654d1d}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.metric small{color:var(--muted)}.metric b{display:block;color:var(--navy);font-size:24px}.panel{margin-top:14px}.panel h2{font-size:18px;color:var(--navy);margin:0 0 12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.role{border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0}.role strong{color:var(--navy)}.role small{display:block;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);background:#f8fafb}.status{border-radius:20px;padding:3px 8px;background:#edf3f5;font-size:11px}.formrow{display:flex;gap:8px;flex-wrap:wrap}.formrow input{flex:1;min-width:130px}.foot{color:var(--muted);font-size:12px;margin:16px 0}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}header h1{font-size:22px}table{min-width:600px}.tablewrap{overflow:auto}}
+</style></head>
+<body>
+<header><h1 id="heading">مركز الموارد البشرية</h1><p id="sub">الهيكل الوظيفي · المسؤوليات · المهام · متابعة الأداء</p></header>
+<main class="wrap">
+<div class="toolbar"><a class="btn" href="command-center.html" id="back">← العودة إلى مركز القيادة</a><button class="btn" id="lang">English</button><button class="btn" onclick="window.print()" id="print">طباعة التقرير</button></div>
+<div class="notice" id="notice">هذه واجهة تنظيمية تجريبية. الأسماء والأدوار والبيانات المعروضة افتراضية، ولا يوجد حفظ دائم أو نظام حضور ورواتب فعلي.</div>
+<section class="grid">
+<div class="card metric"><small id="m1">الأدوار التنظيمية</small><b>6</b></div>
+<div class="card metric"><small id="m2">المهام النموذجية</small><b id="taskcount">5</b></div>
+<div class="card metric"><small id="m3">المهام المكتملة</small><b id="donecount">0</b></div>
+<div class="card metric"><small id="m4">حالة الموارد البشرية</small><b id="m4v" style="font-size:17px">تجريبي</b></div>
+</section>
+<div class="cols">
+<section class="panel"><h2 id="orgtitle">الهيكل الوظيفي الافتراضي</h2>
+<div class="role"><strong id="r1">المدير التنفيذي الافتراضي — AD-001</strong><small id="rd1">التنسيق العام، توزيع الأولويات، ومراجعة المخرجات. القرار النهائي لصاحب الشركة.</small></div>
+<div class="role"><strong id="r2">أحمد — الشؤون المالية</strong><small id="rd2">إعداد الميزانيات التقديرية ومراجعة المصروفات والضوابط المالية.</small></div>
+<div class="role"><strong id="r3">يوسف — الموارد البشرية</strong><small id="rd3">تنظيم الهيكل والأدوار والمهام ومقترحات تقييم الأداء.</small></div>
+<div class="role"><strong id="r4">مروان — الشؤون الإدارية</strong><small id="rd4">تنظيم الوثائق والمراسلات وسير الإجراءات الإدارية.</small></div>
+<div class="role"><strong id="r5">سامي — المشاريع والعمليات</strong><small id="rd5">تنسيق خطط العمل ومتابعة تقدم وحدات المشروع.</small></div>
+<div class="role"><strong id="r6">خالد — التسويق والعلاقات</strong><small id="rd6">إعداد خطط التواصل والتعريف بالشركة والشركاء المحتملين.</small></div>
+<div class="role"><strong id="r7">نادر — التقنية</strong><small id="rd7">متابعة بنية الموقع والأدوات التقنية والاختبارات.</small></div>
+</section>
+<section class="panel"><h2 id="policytitle">قواعد إدارة الفريق</h2>
+<div class="role"><strong id="p1">وضوح المسؤولية</strong><small id="pd1">كل مهمة لها مسؤول افتراضي ومخرج متوقع وموعد مراجعة.</small></div>
+<div class="role"><strong id="p2">فصل الصلاحيات</strong><small id="pd2">لا تُعتمد العقود أو المدفوعات أو القرارات القانونية آلياً.</small></div>
+<div class="role"><strong id="p3">مراجعة بشرية</strong><small id="pd3">المقترحات والمخرجات تحتاج مراجعة واعتماد صاحب الشركة.</small></div>
+<div class="role"><strong id="p4">الخصوصية</strong><small id="pd4">لا تُدرج بيانات مرضى أو وثائق هوية أو معلومات حساسة في هذه الواجهة.</small></div>
+</section>
+</div>
+<section class="panel"><h2 id="tasktitle">لوحة المهام الداخلية</h2>
+<div class="formrow"><input id="task" placeholder="اكتب مهمة إدارية جديدة"><select id="owner"><option>يوسف — الموارد البشرية</option><option>أحمد — المالية</option><option>مروان — الإدارة</option><option>سامي — المشاريع</option><option>خالد — التسويق</option><option>نادر — التقنية</option></select><button class="btn primary" id="add">إضافة مهمة</button></div>
+<div class="tablewrap"><table><thead><tr><th id="th1">المهمة</th><th id="th2">المسؤول</th><th id="th3">الحالة</th><th id="th4">إجراء</th></tr></thead><tbody id="tasks"></tbody></table></div>
+</section>
+<section class="panel"><h2 id="reviewtitle">معايير تقييم الأداء المقترحة</h2><div class="cols">
+<div class="role"><strong id="k1">إنجاز المهام</strong><small id="kd1">الالتزام بالمخرجات والموعد المتفق عليه.</small></div>
+<div class="role"><strong id="k2">جودة العمل</strong><small id="kd2">الدقة، اكتمال المعلومات، ووضوح التوثيق.</small></div>
+<div class="role"><strong id="k3">التعاون</strong><small id="kd3">التنسيق مع الأقسام ورفع العوائق مبكراً.</small></div>
+<div class="role"><strong id="k4">الامتثال</strong><small id="kd4">احترام الصلاحيات والخصوصية وحدود الدور غير الطبي.</small></div>
+</div></section>
+<p class="foot" id="foot">ملاحظة: هذه الصفحة لا تمثل موظفين حقيقيين أو نظام HR متصلاً. لا تحفظ المهام بعد إغلاق الصفحة، ولا تدير الرواتب أو الحضور أو ملفات الموظفين.</p>
+</main>
+<script>
+const rows=[];let lang='ar';const $=id=>document.getElementById(id);
+function draw(){ $('tasks').innerHTML='';rows.forEach((r,i)=>{const tr=document.createElement('tr');[r.task,r.owner,r.done?(lang==='ar'?'مكتملة':'Done'):(lang==='ar'?'قيد التنفيذ':'In progress')].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});const td=document.createElement('td');const b=document.createElement('button');b.className='btn';b.textContent=r.done?(lang==='ar'?'إعادة فتح':'Reopen'):(lang==='ar'?'إكمال':'Complete');b.onclick=()=>{r.done=!r.done;draw()};td.appendChild(b);tr.appendChild(td);$('tasks').appendChild(tr)});$('taskcount').textContent=rows.length+5;$('donecount').textContent=rows.filter(x=>x.done).length}
+$('add').onclick=()=>{const task=$('task').value.trim();if(!task)return;rows.push({task,owner:$('owner').value,done:false});$('task').value='';draw()};
+const en={heading:'Human Resources Center',sub:'Organization · Responsibilities · Tasks · Performance review',back:'← Back to command center',print:'Print report',notice:'This is a demo organizational interface. Names, roles and displayed information are illustrative. No persistent storage, attendance or payroll system is connected.',m1:'Organizational roles',m2:'Sample tasks',m3:'Completed tasks',m4:'HR status',m4v:'Demo',orgtitle:'Proposed organizational structure',r1:'Virtual Executive Director — AD-001',rd1:'Overall coordination, priorities and output review. Final decisions remain with the company owner.',r2:'Ahmed — Finance',rd2:'Prepare draft budgets and review expenses and financial controls.',r3:'Youssef — Human Resources',rd3:'Organize roles, responsibilities, tasks and performance-review proposals.',r4:'Marwan — Administration',rd4:'Organize documents, correspondence and administrative procedures.',r5:'Sami — Projects and Operations',rd5:'Coordinate work plans and track project-unit progress.',r6:'Khaled — Marketing and Relations',rd6:'Prepare communication plans and company and partner outreach.',r7:'Nader — Technology',rd7:'Maintain website infrastructure, technical tools and testing.',policytitle:'Team management principles',p1:'Clear ownership',pd1:'Every task has an assigned virtual owner, expected output and review point.',p2:'Separation of authority',pd2:'Contracts, payments and legal decisions are not approved automatically.',p3:'Human review',pd3:'All proposals and outputs require review and approval by the company owner.',p4:'Privacy',pd4:'Do not enter patient data, identity documents or sensitive information here.',tasktitle:'Internal task board',add:'Add task',th1:'Task',th2:'Owner',th3:'Status',th4:'Action',reviewtitle:'Suggested performance criteria',k1:'Task delivery',kd1:'Meet agreed outputs and timelines.',k2:'Work quality',kd2:'Accuracy, completeness and clear documentation.',k3:'Collaboration',kd3:'Coordinate across units and raise blockers early.',k4:'Compliance',kd4:'Respect permissions, privacy and non-clinical role boundaries.',foot:'Note: This page does not represent real employees or a connected HR system. Tasks are not saved after the page closes; payroll, attendance and employee records are not managed.'};
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('lang').textContent=lang==='ar'?'English':'العربية';Object.keys(en).forEach(k=>{if($(k))$(k).textContent=en[k]});$('task').placeholder=lang==='ar'?'اكتب مهمة إدارية جديدة':'Enter a new administrative task';$('add').textContent=lang==='ar'?'إضافة مهمة':'Add task';draw()};
+draw();
+</script></body></html>
