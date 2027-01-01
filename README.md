@@ -82,3 +82,4 @@ The public-facing informational website and internal process templates are prese
 
 ## مركز القيادة ولوحة المدير العام
 - [فتح مركز القيادة ADL COMMAND CENTER](command-center.html) — لوحة روابط ثنائية اللغة تجمع وحدات العرض التجريبية؛ لا تتصل بقاعدة بيانات ولا تنفذ إدارة فعلية.
+- [فتح مراجعة المدير العام التنفيذية](executive-review-demo.html) — مؤشرات جاهزية فعلية صفرية ومهام توضيحية قابلة للتحديد داخل الصفحة فقط؛ لا تحفظ بيانات ولا تمثل نظاماً تشغيلياً.
