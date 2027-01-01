@@ -64,3 +64,6 @@ The public-facing informational website and internal process templates are prese
 
 ## إدارة العملاء المحتملين وCRM
 - [مسار إدارة العملاء المحتملين وضوابط الخصوصية](docs/crm-lead-management-workflow-ar.md) — تصميم تشغيلي داخلي؛ ليس نظام CRM فعلياً ولا يستقبل بيانات حقيقية.
+
+## إدارة العقود والاتفاقيات
+- [نظام إدارة العقود والاتفاقيات والشركاء](docs/contract-and-partner-agreement-management-ar.md) — إطار عمل داخلي للمراجعة والتحقق والمتابعة، وليس عقداً نافذاً أو نموذجاً جاهزاً للتوقيع.
