@@ -67,3 +67,6 @@ The public-facing informational website and internal process templates are prese
 
 ## إدارة العقود والاتفاقيات
 - [نظام إدارة العقود والاتفاقيات والشركاء](docs/contract-and-partner-agreement-management-ar.md) — إطار عمل داخلي للمراجعة والتحقق والمتابعة، وليس عقداً نافذاً أو نموذجاً جاهزاً للتوقيع.
+
+## النظام المالي والإداري
+- [إدارة الميزانية والمصاريف والإيرادات ومستحقات الشركاء](docs/financial-management-and-budget-controls-ar.md) — إطار رقابي داخلي أولي، وليس نظام محاسبة مفعّلاً أو سجلاً لمعاملات فعلية.
