@@ -57,3 +57,7 @@ The public-facing informational website and internal process templates are prese
 
 ## طلبات الشراكة — واجهة تجريبية
 - [فتح نموذج طلب الشراكة بالعربية والفرنسية والإنجليزية](partner-application-demo.html) — يتحقق من الحقول محلياً فقط؛ لا يرسل الطلب ولا يحفظه ولا ينشئ سجلاً لدى الشركة.
+
+## إدارة الجودة والشكاوى
+- [إطار تقييم جودة المصحات والشركاء](docs/partner-quality-evaluation-framework-ar.md) — إطار تقييم إداري مقترح، لا يمثل اعتماداً طبياً أو حكومياً.
+- [إجراء إدارة الشكاوى والحوادث والتصعيد](docs/incident-response-and-complaints-ar.md) — مسودة تشغيل داخلية للتعامل مع البلاغات والتصعيد.
