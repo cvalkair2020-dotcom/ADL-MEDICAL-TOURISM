@@ -32,7 +32,7 @@ These documents are internal working templates. The agreement is a preliminary d
 A GitHub Actions workflow is configured in `.github/workflows/deploy.yml` to publish the site through GitHub Pages. The repository's Pages source must be set to **GitHub Actions** in Settings → Pages. Deployment success and the live website URL must be verified from the Actions run and Pages settings; configuration alone does not prove that publication succeeded.
 
 ## Status
-The public-facing informational website and internal process templates are present in the repository. Contact intake, partner onboarding, patient case management, quotation issuance and any secure data-handling or accounting system are not activated. Do not collect patient medical information or identity documents until the required legal, privacy and security controls are implemented and reviewed.
+The public-facing informational website, internal process templates, Worker API source, staff-console shell, and initial smoke tests are present in the repository. The API and staff console are not deployed or connected to a live database. Contact intake, partner onboarding, patient case management, quotation issuance and any secure data-handling or accounting system are not activated. Do not collect patient medical information or identity documents until the required legal, privacy and security controls are implemented and reviewed.
 
 ## إدارة الشركاء والموردين
 - [سجل إدارة الشركاء والموردين والتحقق من الوثائق وتقييم الأداء](docs/supplier-management-register-ar.md)
@@ -46,7 +46,7 @@ The public-facing informational website and internal process templates are prese
 ## الجودة وإدارة المخاطر
 - [نظام الجودة وإدارة المخاطر](docs/quality-and-risk-management-ar.md)
 
-## لوحة الإدارة التجريبية
+## بوابة فريق العمل\n- [فتح بوابة الموظفين](staff/index.html) — واجهة أولية تتطلب Worker منشوراً وجلسة Cloudflare Access؛ لا تعرض بيانات قبل إكمال الإعداد والاختبارات.\n- [تعليمات تشغيل Worker](backend/DEPLOYMENT.md) و[مراجعة الأمن](SECURITY-REVIEW.md). الحالة الحالية NO-GO لاستقبال بيانات حقيقية.\n\n## لوحة الإدارة التجريبية
 - [فتح لوحة الإدارة التجريبية](admin-demo.html) — بيانات وهمية فقط، لا تحفظ أو ترسل بيانات.
 
 ## الأمن والصلاحيات
