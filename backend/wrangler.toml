@@ -5,6 +5,9 @@ compatibility_date = "2026-12-01"
 # Replace this with the final public site origin before deployment.
 [vars]
 ALLOWED_ORIGIN = "https://cvalkair2020-dotcom.github.io"
+# Configure these two values from your Cloudflare Access application before deployment.
+CF_ACCESS_TEAM_DOMAIN = "REPLACE_WITH_TEAM.cloudflareaccess.com"
+CF_ACCESS_AUD = "REPLACE_WITH_ACCESS_APPLICATION_AUD"
 # Set RATE_LIMIT_SALT as a secret with: npx wrangler secret put RATE_LIMIT_SALT
 
 [[d1_databases]]
