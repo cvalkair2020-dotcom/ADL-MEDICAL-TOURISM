@@ -98,6 +98,7 @@ export default {
     if(em&&request.method==="PATCH"){
       if(!can(staff.role,["OWNER","OPERATIONS"]))return response({error:"forbidden"},403,cors);
       let body;try{body=await request.json();}catch{return response({error:"invalid_json"},400,cors);}
+      if(!body||typeof body!=="object"||Array.isArray(body))return response({error:"invalid_json"},400,cors);
       const status=clean(body.status,20),assigned=body.assignedTo===null?null:clean(body.assignedTo,160).toLowerCase();
       if(!ENQUIRY_STATUSES.has(status))return response({error:"invalid_status"},400,cors);
       if(assigned){const u=await env.DB.prepare("SELECT email FROM staff_users WHERE email=? AND active=1").bind(assigned).first();if(!u)return response({error:"invalid_assignee"},400,cors);}
@@ -115,8 +116,10 @@ export default {
     if(path==="/api/admin/tasks"&&request.method==="POST"){
       if(!can(staff.role,["OWNER","OPERATIONS"]))return response({error:"forbidden"},403,cors);
       let body;try{body=await request.json();}catch{return response({error:"invalid_json"},400,cors);}
+      if(!body||typeof body!=="object"||Array.isArray(body))return response({error:"invalid_json"},400,cors);
       const title=clean(body.title,140),description=clean(body.description,1000),owner=clean(body.ownerEmail,160).toLowerCase(),due=clean(body.dueAt,40);
       if(!title)return response({error:"title_required"},400,cors);
+      if(due&&!Number.isFinite(Date.parse(due)))return response({error:"invalid_due_date"},400,cors);
       if(owner&&!await env.DB.prepare("SELECT email FROM staff_users WHERE email=? AND active=1").bind(owner).first())return response({error:"invalid_assignee"},400,cors);
       const id="TASK-"+crypto.randomUUID().slice(0,12).toUpperCase(),now=new Date().toISOString();
       await env.DB.prepare("INSERT INTO operational_tasks(id,title,description,owner_email,due_at,status,created_by,created_at,updated_at) VALUES(?,?,?,?,?,'OPEN',?,?,?)").bind(id,title,description,owner||null,due||null,staff.email,now,now).run();
@@ -126,6 +129,7 @@ export default {
     const tm=path.match(/^\/api\/admin\/tasks\/([A-Za-z0-9-]+)$/);
     if(tm&&request.method==="PATCH"){
       let body;try{body=await request.json();}catch{return response({error:"invalid_json"},400,cors);}
+      if(!body||typeof body!=="object"||Array.isArray(body))return response({error:"invalid_json"},400,cors);
       const status=clean(body.status,20);
       if(!TASK_STATUSES.has(status))return response({error:"invalid_status"},400,cors);
       const task=await env.DB.prepare("SELECT owner_email FROM operational_tasks WHERE id=?").bind(tm[1]).first();
