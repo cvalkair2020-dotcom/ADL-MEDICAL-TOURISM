@@ -12,7 +12,7 @@ test("health endpoint responds without exposing configuration", async () => {
 });
 
 test("admin endpoints reject requests without an Access JWT", async () => {
-  const res = await worker.fetch(new Request("https://api.example.workers.dev/api/admin/me"), baseEnv);
+  const res = await worker.fetch(new Request("https://api.example.workers.dev/api/admin/me", { headers: { Origin: ORIGIN } }), baseEnv);
   assert.equal(res.status, 401);
   assert.deepEqual(await res.json(), { error: "unauthorized" });
 });
