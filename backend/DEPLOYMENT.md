@@ -9,7 +9,7 @@ medical reports, or file uploads. Do not use real patient data until legal and s
 2. Create a D1 database named `adl-medical-tourism`.
 3. Copy its database ID into `wrangler.toml`.
 4. Install Wrangler locally: `npm install -g wrangler`, then `wrangler login`.
-5. From this folder run: `wrangler d1 execute adl-medical-tourism --remote --file= schema.sql`
+5. From this folder run: `wrangler d1 execute adl-medical-tourism --remote --file=schema.sql`
    (Use the exact database name/ID configured in wrangler.)
 6. Set a long random secret: `wrangler secret put RATE_LIMIT_SALT`.
 7. Confirm `ALLOWED_ORIGIN` is the exact production website origin.
