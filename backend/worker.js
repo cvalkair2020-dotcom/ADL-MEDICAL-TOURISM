@@ -66,9 +66,9 @@ export default {
    if(path==="/api/health"&&request.method==="GET")return response({ok:true,service:"adl-operations-api"},200,cors);
    if(path==="/api/enquiries"&&request.method==="POST"){
     if(origin!==allowedOrigin)return response({error:"origin_not_allowed"},403,cors);
+    if(!request.headers.get("content-type")?.toLowerCase().includes("application/json"))return response({error:"json_required"},415,cors);
     if(!env.RATE_LIMIT_SALT)return response({error:"service_not_configured"},503,cors);
     if(!await rateAllowed(request,env))return response({error:"rate_limited"},429,cors);
-    if(!request.headers.get("content-type")?.toLowerCase().includes("application/json"))return response({error:"json_required"},415,cors);
     let raw;try{raw=await request.text();}catch{return response({error:"invalid_json"},400,cors);}
     if(raw.length>8192)return response({error:"payload_too_large"},413,cors);
     let body;try{body=JSON.parse(raw);}catch{return response({error:"invalid_json"},400,cors);}
