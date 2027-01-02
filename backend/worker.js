@@ -12,6 +12,23 @@ function response(data, status = 200, origin = "*") {
   }});
 }
 function clean(v,max){return typeof v==="string"?v.trim().slice(0,max):"";}
+async function readLimited(request,maxBytes){
+  const reader=request.body?.getReader();
+  if(!reader)return "";
+  const chunks=[];let total=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      total+=value.byteLength;
+      if(total>maxBytes){await reader.cancel();throw new Error("payload_too_large");}
+      chunks.push(value);
+    }
+  }finally{reader.releaseLock();}
+  const bytes=new Uint8Array(total);let offset=0;
+  for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+  return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+}
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 function b64url(s){return s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4);}
 function decodePart(s){return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64url(s)),c=>c.charCodeAt(0))));}
@@ -68,10 +85,9 @@ export default {
     if(origin!==allowedOrigin)return response({error:"origin_not_allowed"},403,cors);
     if(!request.headers.get("content-type")?.toLowerCase().includes("application/json"))return response({error:"json_required"},415,cors);
     if(!env.RATE_LIMIT_SALT)return response({error:"service_not_configured"},503,cors);
-    if(!await rateAllowed(request,env))return response({error:"rate_limited"},429,cors);
-    let raw;try{raw=await request.text();}catch{return response({error:"invalid_json"},400,cors);}
-    if(raw.length>8192)return response({error:"payload_too_large"},413,cors);
+    let raw;try{raw=await readLimited(request,8192);}catch(e){return response({error:e.message==="payload_too_large"?"payload_too_large":"invalid_json"},e.message==="payload_too_large"?413:400,cors);}
     let body;try{body=JSON.parse(raw);}catch{return response({error:"invalid_json"},400,cors);}
+    if(!await rateAllowed(request,env))return response({error:"rate_limited"},429,cors);
     if(!body||typeof body!=="object"||Array.isArray(body))return response({error:"invalid_json"},400,cors);
     if(clean(body.website,120))return response({ok:true},202,cors);
     const fullName=clean(body.fullName,100),email=clean(body.email,160).toLowerCase(),phone=clean(body.phone,32);
