@@ -68,10 +68,10 @@ export default {
     if(origin!==allowedOrigin)return response({error:"origin_not_allowed"},403,cors);
     if(!env.RATE_LIMIT_SALT)return response({error:"service_not_configured"},503,cors);
     if(!await rateAllowed(request,env))return response({error:"rate_limited"},429,cors);
-    const length=Number(request.headers.get("content-length")||0);
-    if(length>8192)return response({error:"payload_too_large"},413,cors);
     if(!request.headers.get("content-type")?.toLowerCase().includes("application/json"))return response({error:"json_required"},415,cors);
-    let body;try{body=await request.json();}catch{return response({error:"invalid_json"},400,cors);}
+    let raw;try{raw=await request.text();}catch{return response({error:"invalid_json"},400,cors);}
+    if(raw.length>8192)return response({error:"payload_too_large"},413,cors);
+    let body;try{body=JSON.parse(raw);}catch{return response({error:"invalid_json"},400,cors);}
     if(!body||typeof body!=="object"||Array.isArray(body))return response({error:"invalid_json"},400,cors);
     if(clean(body.website,120))return response({ok:true},202,cors);
     const fullName=clean(body.fullName,100),email=clean(body.email,160).toLowerCase(),phone=clean(body.phone,32);
