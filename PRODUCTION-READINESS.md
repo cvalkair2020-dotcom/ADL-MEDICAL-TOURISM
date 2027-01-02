@@ -9,7 +9,7 @@
 
 ## Executive decision
 
-Do not launch this repository as a live patient intake or case-management service yet. The current HTML pages are static demonstrations. Browser-only status changes are temporary and are not shared, durable records. There is no real authentication, server-side authorization, database, secure document storage, audit trail, notification service, or verified backup/restore process.
+Do not launch this repository as a live patient intake or case-management service yet. The current HTML pages are static demonstrations. Browser-only status changes are temporary and are not shared, durable records. The repository now contains a Worker API with Cloudflare Access JWT verification, D1 staff-role checks, enquiry/task endpoints, and audit writes. These are source-code capabilities only: no Worker or D1 database has been deployed, no Access application has been configured, and no end-to-end or security acceptance tests have passed. Secure document storage, notifications, and verified backup/restore remain unimplemented.
 
 A public static website can present company information, but it cannot safely operate a private patient-management system by itself.
 
