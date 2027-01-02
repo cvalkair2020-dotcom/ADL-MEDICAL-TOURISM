@@ -28,6 +28,12 @@ CREATE TABLE IF NOT EXISTS operational_tasks (
 );
 CREATE INDEX IF NOT EXISTS idx_tasks_status_due ON operational_tasks(status, due_at);
 
+-- Extend the audit table created by the initial minimal schema.
+-- These ALTER statements are intended to run once on a database that already
+-- has backend/schema.sql applied.
+ALTER TABLE audit_events ADD COLUMN resource_type TEXT NOT NULL DEFAULT 'LEGACY';
+ALTER TABLE audit_events ADD COLUMN resource_id TEXT;
+
 CREATE TABLE IF NOT EXISTS audit_events (
   id TEXT PRIMARY KEY,
   occurred_at TEXT NOT NULL,
