@@ -85,6 +85,7 @@ export default {
     return response({ok:true,reference:id},201,cors);
    }
    if(path.startsWith("/api/admin/")){
+    if(origin!==allowedOrigin)return response({error:"origin_not_allowed"},403,cors);
     let staff;try{staff=await verifyAccess(request,env);}catch(e){return response({error:e.message==="forbidden"?"forbidden":"unauthorized"},e.message==="forbidden"?403:401,cors);}
     if(path==="/api/admin/me"&&request.method==="GET")return response({email:staff.email,name:staff.display_name,role:staff.role},200,cors);
     if(path==="/api/admin/enquiries"&&request.method==="GET"){
