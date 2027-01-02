@@ -1,0 +1,16 @@
+name = "adl-medical-tourism-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Replace this with the final public site origin before deployment.
+[vars]
+ALLOWED_ORIGIN = "https://cvalkair2020-dotcom.github.io"
+# Set RATE_LIMIT_SALT as a secret with: npx wrangler secret put RATE_LIMIT_SALT
+
+[[d1_databases]]
+binding = "DB"
+database_name = "adl-medical-tourism"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+
+[triggers]
+crons = ["17 3 * * *"]
