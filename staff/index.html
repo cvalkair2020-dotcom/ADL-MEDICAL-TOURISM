@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ADL | بوابة فريق العمليات</title>
+<link rel="stylesheet" href="./staff.css">
+</head>
+<body>
+<header><div><strong>ADL MEDICAL TOURISM</strong><span>بوابة فريق العمليات</span></div><span id="connection" class="pill">غير متصل</span></header>
+<main>
+<section class="setup">
+<h1>بوابة الموظفين</h1>
+<p>تتطلب هذه الواجهة نشر API وتفعيل Cloudflare Access. لا تدخل بيانات مرضى أو وثائق طبية هنا.</p>
+<label for="api">عنوان API بعد النشر</label>
+<div class="line"><input id="api" type="url" placeholder="https://your-worker.workers.dev"><button id="connect">اتصال</button></div>
+<p id="notice" role="status">لم يتم إعداد عنوان API بعد.</p>
+</section>
+<section id="profile" hidden class="panel"><h2>الحساب</h2><p id="identity"></p></section>
+<section id="workspace" hidden>
+<nav><button data-tab="enquiries" class="active">الاستفسارات</button><button data-tab="tasks">المهام</button></nav>
+<section id="enquiries" class="panel"><h2>الاستفسارات الإدارية</h2><div id="enquiry-list"></div></section>
+<section id="tasks" class="panel" hidden><h2>المهام</h2><div id="task-list"></div><form id="new-task"><h3>إضافة مهمة (للمالك/العمليات)</h3><input name="title" required maxlength="140" placeholder="عنوان المهمة"><textarea name="description" maxlength="1000" placeholder="التفاصيل"></textarea><input name="ownerEmail" type="email" placeholder="بريد الموظف المكلّف"><button>إنشاء مهمة</button></form></section>
+</section>
+</main>
+<footer>ADL • وصول الموظفين محمي من الخادم • لا تخزّن بيانات صحية أو جوازات سفر</footer>
+<script src="./staff.js" defer></script>
+</body></html>
