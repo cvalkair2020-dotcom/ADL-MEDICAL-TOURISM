@@ -122,6 +122,9 @@ export default {
       let body;try{body=await request.json();}catch{return response({error:"invalid_json"},400,cors);}
       const status=clean(body.status,20);
       if(!TASK_STATUSES.has(status))return response({error:"invalid_status"},400,cors);
+      const task=await env.DB.prepare("SELECT owner_email FROM operational_tasks WHERE id=?").bind(tm[1]).first();
+      if(!task)return response({error:"not_found"},404,cors);
+      if(!can(staff.role,["OWNER","OPERATIONS"])&&task.owner_email!==staff.email)return response({error:"forbidden"},403,cors);
       const result=await env.DB.prepare("UPDATE operational_tasks SET status=?,updated_at=? WHERE id=?").bind(status,new Date().toISOString(),tm[1]).run();
       if(!result.meta.changes)return response({error:"not_found"},404,cors);
       await audit(env,staff.email,"UPDATE","TASK",tm[1],{status});
