@@ -8,7 +8,7 @@ function response(data, status = 200, origin = "*") {
   return new Response(JSON.stringify(data), { status, headers: {
     "content-type":"application/json; charset=utf-8", "cache-control":"no-store",
     "access-control-allow-origin":origin, "access-control-allow-methods":"GET, POST, PATCH, OPTIONS",
-    "access-control-allow-headers":"content-type, Cf-Access-Jwt-Assertion", "vary":"Origin"
+    "access-control-allow-headers":"content-type, Cf-Access-Jwt-Assertion", "access-control-allow-credentials":"true", "vary":"Origin"
   }});
 }
 function clean(v,max){return typeof v==="string"?v.trim().slice(0,max):"";}
@@ -59,7 +59,7 @@ export default {
  async fetch(request,env){
   const origin=request.headers.get("Origin")||"";
   const allowedOrigin=env.ALLOWED_ORIGIN||"";
-  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":origin===allowedOrigin?origin:allowedOrigin,"access-control-allow-methods":"GET, POST, PATCH, OPTIONS","access-control-allow-headers":"content-type, Cf-Access-Jwt-Assertion","access-control-max-age":"86400"}});
+  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":origin===allowedOrigin?origin:allowedOrigin,"access-control-allow-methods":"GET, POST, PATCH, OPTIONS","access-control-allow-headers":"content-type, Cf-Access-Jwt-Assertion","access-control-allow-credentials":"true","access-control-max-age":"86400"}});
   const cors=origin===allowedOrigin?origin:allowedOrigin;
   const url=new URL(request.url),path=url.pathname;
   try{
