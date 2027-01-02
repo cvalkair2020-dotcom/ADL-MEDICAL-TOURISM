@@ -1,15 +1,15 @@
 # ADL MEDICAL TOURISM — Production Readiness Gate
 
-**Current stage:** internal prototype only  
-**Last reviewed:** 2026-12-30  
-**Backend:** not implemented  
+**Current stage:** pre-deployment engineering  
+**Last reviewed:** 2027-01-02  
+**Backend:** Worker API source and staff console shell prepared; deployment pending  
 **Real patient data:** prohibited at this stage  
 **External outreach:** paused until explicit owner approval  
 **Supabase:** excluded by project decision
 
 ## Executive decision
 
-Do not launch this repository as a live patient intake or case-management service yet. The current HTML pages are static demonstrations. Browser-only status changes are temporary and are not shared, durable records. The repository now contains a Worker API with Cloudflare Access JWT verification, D1 staff-role checks, enquiry/task endpoints, and audit writes. These are source-code capabilities only: no Worker or D1 database has been deployed, no Access application has been configured, and no end-to-end or security acceptance tests have passed. Secure document storage, notifications, and verified backup/restore remain unimplemented.
+Do not launch this repository as a live patient intake or case-management service yet. The current HTML pages are static demonstrations. Browser-only status changes are temporary and are not shared, durable records. The repository now contains a Worker API with Cloudflare Access JWT verification, D1 staff-role checks, enquiry/task endpoints, and audit writes. These are source-code capabilities only: no Worker or D1 database has been deployed, no Access application has been configured, and no end-to-end or security acceptance tests have passed. A static staff console shell is now present at `/staff/`; it remains unusable until the Worker URL and Cloudflare Access are configured. Secure document storage, notifications, and verified backup/restore remain unimplemented.
 
 A public static website can present company information, but it cannot safely operate a private patient-management system by itself.
 
@@ -75,6 +75,6 @@ The demo pages are not a production application. Changes made in them are not pe
 - Do not collect real health data or passport copies in the prototype.
 - Do not claim a provider is licensed or verified based on demo values.
 
-## Immediate next engineering milestone
+## Latest engineering additions (2027-01-02)\n\n- Worker now pins Cloudflare Access JWT verification to RS256, validates token time claims, and bounds/validates public JSON intake requests.\n- Credentialed CORS is enabled for the configured public origin so the staff browser console can call the Access-protected API.\n- Added `/staff/` staff console shell for profile, enquiry status, and task workflows. The console contains no secrets; all access checks remain server-side.\n- GitHub Pages workflow now runs JavaScript syntax checks before deployment. A successful workflow run is still required to confirm the published version.\n\n## Immediate next engineering milestone
 
 Before adding more screens, produce a tested backend decision and a threat model. Then implement authentication and server-side authorization in a separate private environment. Keep this public repository limited to public content and synthetic demonstration data.
