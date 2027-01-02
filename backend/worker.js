@@ -26,9 +26,10 @@ async function verifyAccess(request,env){
   if(!token||!env.CF_ACCESS_TEAM_DOMAIN||!env.CF_ACCESS_AUD)throw new Error("unauthorized");
   const parts=token.split("."); if(parts.length!==3)throw new Error("unauthorized");
   const header=decodePart(parts[0]), claims=decodePart(parts[1]);
+  if(header.alg!=="RS256"||typeof header.kid!=="string")throw new Error("unauthorized");
   const issuer="https://"+env.CF_ACCESS_TEAM_DOMAIN;
   if(claims.iss!==issuer||!Array.isArray(claims.aud)||!claims.aud.includes(env.CF_ACCESS_AUD)||
-     !claims.exp||claims.exp<Date.now()/1000||(claims.nbf&&claims.nbf>Date.now()/1000))throw new Error("unauthorized");
+     !Number.isFinite(claims.exp)||claims.exp<Date.now()/1000||(claims.nbf&&(!Number.isFinite(claims.nbf)||claims.nbf>Date.now()/1000)))throw new Error("unauthorized");
   const jwk=(await getKeys(env.CF_ACCESS_TEAM_DOMAIN)).find(k=>k.kid===header.kid);
   if(!jwk)throw new Error("unauthorized");
   const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
@@ -67,7 +68,11 @@ export default {
     if(origin!==allowedOrigin)return response({error:"origin_not_allowed"},403,cors);
     if(!env.RATE_LIMIT_SALT)return response({error:"service_not_configured"},503,cors);
     if(!await rateAllowed(request,env))return response({error:"rate_limited"},429,cors);
+    const length=Number(request.headers.get("content-length")||0);
+    if(length>8192)return response({error:"payload_too_large"},413,cors);
+    if(!request.headers.get("content-type")?.toLowerCase().includes("application/json"))return response({error:"json_required"},415,cors);
     let body;try{body=await request.json();}catch{return response({error:"invalid_json"},400,cors);}
+    if(!body||typeof body!=="object"||Array.isArray(body))return response({error:"invalid_json"},400,cors);
     if(clean(body.website,120))return response({ok:true},202,cors);
     const fullName=clean(body.fullName,100),email=clean(body.email,160).toLowerCase(),phone=clean(body.phone,32);
     const country=clean(body.country,80),language=clean(body.language,2),message=clean(body.message,500);
