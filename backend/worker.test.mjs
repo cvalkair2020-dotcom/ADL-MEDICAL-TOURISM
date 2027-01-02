@@ -39,6 +39,15 @@ test("public intake requires JSON", async () => {
   assert.equal(res.status, 415);
 });
 
+test("public intake rejects oversized bodies while streaming", async () => {
+  const res = await worker.fetch(new Request("https://api.example.workers.dev/api/enquiries", {
+    method: "POST", headers: { Origin: ORIGIN, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "x".repeat(9000) })
+  }), { ...baseEnv, RATE_LIMIT_SALT: "test-only", DB: { prepare() { throw new Error("DB should not be reached"); } } });
+  assert.equal(res.status, 413);
+  assert.deepEqual(await res.json(), { error: "payload_too_large" });
+});
+
 test("unknown routes return 404", async () => {
   const res = await worker.fetch(new Request("https://api.example.workers.dev/not-found"), baseEnv);
   assert.equal(res.status, 404);
